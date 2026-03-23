@@ -2,6 +2,7 @@ import './style.css';
 import * as THREE from 'three';
 import { io } from 'socket.io-client';
 import { buildMap, barrels } from './map';
+import { loadFBX } from './loaders';
 
 // --------------
 // Network Setup
@@ -135,6 +136,7 @@ interface Player {
   currentActionName?: string;
   mixer?: THREE.AnimationMixer;
   actions?: Record<string, THREE.AnimationAction>;
+  isFBX?: boolean;
 }
 
 interface Pickup {
@@ -178,6 +180,18 @@ function addPickup(pickup: Pickup) {
 function addPlayer(id: string, state: any) {
   const isLocal = id === localPlayerId;
   const group = new THREE.Group();
+  
+  // Example usage for FBX (if model exists):
+  // const modelPath = '/models/player.fbx';
+  // loadFBX(modelPath).then(({ group: fbx, mixer, actions }) => {
+  //   group.add(fbx);
+  //   players[id].mixer = mixer;
+  //   players[id].actions = actions;
+  //   players[id].isFBX = true;
+  // }).catch(() => {
+  //   group.add(makeCharacterMesh(isLocal));
+  // });
+
   group.add(makeCharacterMesh(isLocal));
   group.position.set(state.x, state.y, state.z);
   group.rotation.y = state.rotation ?? 0;
